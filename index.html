@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adler Pharmaceuticals - Trusted healthcare solutions in Zambia">
+  <title>Adler Pharmaceuticals - Your Health, Our Priority</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1A5276;
+      --secondary: #3498DB;
+      --accent: #2ECC71;
+      --dark: #2C3E50;
+      --light: #F8F9FA;
+      --gray: #7F8C8D;
+      --border: #E1E8ED;
+      --shadow: 0 8px 30px rgba(0,0,0,0.08);
+      --radius: 12px;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo i {
+      font-size: 2rem;
+    }
+    
+    .logo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+    
+    .contact-info {
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    
+    .contact-info i {
+      margin-right: 5px;
+    }
+    
+    .hero {
+      background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(52, 152, 219, 0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+    
+    .products-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: var(--primary);
+    }
+    
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .section-title p {
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+    
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      background: #F8F9FA;
+      padding: 1rem;
+    }
+    
+    .product-card h3 {
+      margin: 0.5rem 0;
+      font-size: 1.3rem;
+      color: var(--dark);
+    }
+    
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+    
+    .product-description {
+      font-size: 0.95rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .qty-input {
+      width: 60px;
+      height: 36px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    
+    .prescription-upload {
+      margin: 1rem 0;
+      text-align: left;
+    }
+    
+    .prescription-upload label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-weight: 500;
+    }
+    
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .file-input-wrapper input[type=file] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    
+    .file-input-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      background: var(--light);
+      color: var(--dark);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    
+    .file-input-btn:hover {
+      background: #e9ecef;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s;
+      width: 100%;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    
+    .btn-accent {
+      background: var(--accent);
+    }
+    
+    .btn-accent:hover {
+      background: #27AE60;
+    }
+    
+    /* Floating Cart */
+    #cart-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      padding: 16px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+    
+    #cart-btn:hover {
+      background: var(--secondary);
+      transform: scale(1.05);
+    }
+    
+    #cart-count {
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    
+    #cart-panel {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      background: white;
+      border-left: 1px solid var(--border);
+      padding: 1.5rem;
+      transition: right 0.4s ease;
+      z-index: 3000;
+      overflow-y: auto;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    }
+    
+    #cart-panel.open { right: 0; }
+    
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .cart-header h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    
+    #cart-items {
+      list-style: none;
+      margin-bottom: 2rem;
+      padding-left: 0;
+    }
+    
+    #cart-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .cart-item-info {
+      flex-grow: 1;
+    }
+    
+    .cart-item-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .cart-item-qty {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    
+    .cart-item-price {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    
+    .remove-item {
+      background: none;
+      border: none;
+      color: #E74C3C;
+      cursor: pointer;
+      margin-left: 10px;
+      font-size: 1.2rem;
+    }
+    
+    #cart-total {
+      font-weight: 700;
+      margin: 1.5rem 0;
+      font-size: 1.3rem;
+      text-align: right;
+      color: var(--primary);
+    }
+    
+    .cart-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .empty-cart {
+      text-align: center;
+      color: var(--gray);
+      padding: 2rem 0;
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2999;
+      display: none;
+    }
+    
+    .overlay.active { display: block; }
+    
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+    
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .footer-section h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+    }
+    
+    .footer-section p, .footer-section a {
+      color: #BDC3C7;
+      margin-bottom: 0.8rem;
+      display: block;
+      text-decoration: none;
+    }
+    
+    .footer-section a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #95A5A6;
+      font-size: 0.9rem;
+    }
+    
+    .alert {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      z-index: 4000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+    }
+    
+    .alert.show {
+      transform: translateX(0);
+    }
+    
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .contact-info {
+        text-align: center;
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      #cart-panel {
+        width: 100%;
+        max-width: 100%;
+      }
+      
+      .products {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero {
+        padding: 3rem 1rem;
+      }
+      
+      .hero h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <i class="fas fa-clinic-medical"></i>
+      <div>
+        <h1>Adler Pharmaceuticals</h1>
+        <div class="tagline">Your Health, Our Priority</div>
+      </div>
+    </div>
+    <div class="contact-info">
+      <p><i class="fas fa-phone-alt"></i> Call us: +260 211 123 456</p>
+      <p><i class="fas fa-clock"></i> Mon-Fri: 8AM-6PM, Sat: 9AM-1PM</p>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Quality Medications for a Healthier Zambia</h2>
+  <p>Trusted pharmaceutical products delivered with care. Prescription medicines require valid doctor's prescription.</p>
+</section>
+
+<section class="products-section">
+  <div class="section-title">
+    <h2>Featured Products</h2>
+    <p>Browse our selection of trusted medications. All prescription items require upload of valid prescription.</p>
+  </div>
+  
+  <div class="products">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Paracetamol" class="product-img">
+      <h3>Paracetamol 500mg</h3>
+      <div class="product-price">ZMW 25</div>
+      <p class="product-description">Fast-acting pain reliever and fever reducer. Pack of 20 tablets.</p>
+      
+      <div class="quantity-control">
+        <button class="qty-btn" onclick="adjustQuantity('paracetamol', -1)">-</button>
+        <input type="number" id="qty-paracetamol" class="qty-input" min="1" value="1" max="10">
+        <button class="qty-btn" onclick="adjustQuantity('paracetamol', 1)">+</button>
+      </div>
+      
+      <div class="prescription-upload">
+        <label>Prescription (if required):</label>
+        <div class="file-input-wrapper">
+          <button class="file-input-btn">
+            <i class="fas fa-upload"></i>
+            <span id="file-paracetamol-text">Upload File</span>
+          </button>
+          <input type="file" id="file-paracetamol" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('paracetamol')">
+        </div>
+      </div>
+      
+      <button class="btn" onclick="addToCart('Paracetamol 500mg', 25, 'qty-paracetamol', 'file-paracetamol')">
+        <i class="fas fa-cart-plus"></i> Add to Order
+      </button>
+    </div>
+    
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Amoxicillin" class="product-img">
+      <h3>Amoxicillin 250mg</h3>
+      <div class="product-price">ZMW 50</div>
+      <p class="product-description">Antibiotic for bacterial infections. Prescription required. Capsules, pack of 12.</p>
+      
+      <div class="quantity-control">
+        <button class="qty-btn" onclick="adjustQuantity('amoxicillin', -1)">-</button>
+        <input type="number" id="qty-amoxicillin" class="qty-input" min="1" value="1" max="10">
+        <button class="qty-btn" onclick="adjustQuantity('amoxicillin', 1)">+</button>
+      </div>
+      
+      <div class="prescription-upload">
+        <label>Prescription (required):</label>
+        <div class="file-input-wrapper">
+          <button class="file-input-btn">
+            <i class="fas fa-upload"></i>
+            <span id="file-amoxicillin-text">Upload File</span>
+          </button>
+          <input type="file" id="file-amoxicillin" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('amoxicillin')">
+        </div>
+      </div>
+      
+      <button class="btn" onclick="addToCart('Amoxicillin 250mg', 50, 'qty-amoxicillin', 'file-amoxicillin')">
+        <i class="fas fa-cart-plus"></i> Add to Order
+      </button>
+    </div>
+    
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cough Syrup" class="product-img">
+      <h3>Cough Syrup 100ml</h3>
+      <div class="product-price">ZMW 40</div>
+      <p class="product-description">Relieves cough and chest congestion. Suitable for adults and children over 6.</p>
+      
+      <div class="quantity-control">
+        <button class="qty-btn" onclick="adjustQuantity('cough', -1)">-</button>
+        <input type="number" id="qty-cough" class="qty-input" min="1" value="1" max="10">
+        <button class="qty-btn" onclick="adjustQuantity('cough', 1)">+</button>
+      </div>
+      
+      <div class="prescription-upload">
+        <label>Prescription (if required):</label>
+        <div class="file-input-wrapper">
+          <button class="file-input-btn">
+            <i class="fas fa-upload"></i>
+            <span id="file-cough-text">Upload File</span>
+          </button>
+          <input type="file" id="file-cough" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('cough')">
+        </div>
+      </div>
+      
+      <button class="btn" onclick="addToCart('Cough Syrup 100ml', 40, 'qty-cough', 'file-cough')">
+        <i class="fas fa-cart-plus"></i> Add to Order
+      </button>
+    </div>
+  </div>
+</section>
+
+<div id="cart-btn" onclick="toggleCart()">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="cart-count">0</span>
+  <span>View Order</span>
+</div>
+
+<div id="cart-panel">
+  <div class="cart-header">
+    <h3>Your Order Summary</h3>
+    <button class="close-cart" onclick="toggleCart()">&times;</button>
+  </div>
+  
+  <ul id="cart-items">
+    <!-- Cart items will be inserted here -->
+  </ul>
+  
+  <div id="cart-empty" class="empty-cart">
+    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+    <p>Your cart is empty</p>
+    <p>Add products from above</p>
+  </div>
+  
+  <p id="cart-total"></p>
+  
+  <div class="cart-actions">
+    <button class="btn btn-accent" onclick="sendToWhatsApp()">
+      <i class="fab fa-whatsapp"></i> Complete Order via WhatsApp
+    </button>
+    <button class="btn" onclick="clearCart()">
+      <i class="fas fa-trash-alt"></i> Clear Cart
+    </button>
+  </div>
+  
+  <div style="margin-top: 2rem; font-size: 0.9rem; color: var(--gray);">
+    <p><i class="fas fa-info-circle"></i> Note: Prescription medications require valid doctor's prescription. Our pharmacist will verify your order.</p>
+  </div>
+</div>
+
+<div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+<div id="alert" class="alert">
+  <i class="fas fa-check-circle"></i>
+  <span id="alert-text">Product added to cart!</span>
+</div>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h4>Adler Pharmaceuticals</h4>
+      <p>Providing quality healthcare products to Zambia since 2010. Your health and safety are our top priorities.</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-map-marker-alt"></i> 123 Health Street, Lusaka, Zambia</p>
+      <p><i class="fas fa-phone"></i> +260 211 123 456</p>
+      <p><i class="fas fa-envelope"></i> info@adlerpharma.co.zm</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Business Hours</h4>
+      <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+      <p>Saturday: 9:00 AM - 1:00 PM</p>
+      <p>Sunday: Closed</p>
+    </div>
+  </div>
+  
+  <div class="copyright">
+    &copy; 2023 Adler Pharmaceuticals. All rights reserved. | This site is for demonstration purposes only.
+  </div>
+</footer>
+
+<script>
+let cart = [];
+const PHONE_NUMBER = "260971234567"; // Replace with actual WhatsApp number
+
+// Initialize cart from localStorage if available
+window.addEventListener('DOMContentLoaded', () => {
+  const savedCart = localStorage.getItem('adlerCart');
+  if (savedCart) {
+    try {
+      cart = JSON.parse(savedCart);
+      updateCart();
+    } catch(e) {
+      console.error("Error loading cart from storage:", e);
+    }
+  }
+});
+
+function adjustQuantity(productId, change) {
+  const input = document.getElementById(`qty-${productId}`);
+  let value = parseInt(input.value) + change;
+  if (value < 1) value = 1;
+  if (value > 10) value = 10;
+  input.value = value;
+}
+
+function updateFileName(productId) {
+  const fileInput = document.getElementById(`file-${productId}`);
+  const textSpan = document.getElementById(`file-${productId}-text`);
+  
+  if (fileInput.files.length > 0) {
+    const fileName = fileInput.files[0].name;
+    textSpan.textContent = fileName.length > 15 ? fileName.substring(0, 15) + '...' : fileName;
+  } else {
+    textSpan.textContent = 'Upload File';
+  }
+}
+
+async function addToCart(name, price, qtyId, fileId) {
+  const quantity = parseInt(document.getElementById(qtyId).value);
+  const fileInput = document.getElementById(fileId);
+  const file = fileInput.files[0];
+  
+  // Check if item already exists in cart
+  const existingIndex = cart.findIndex(item => item.name === name);
+  
+  if (existingIndex > -1) {
+    // Update existing item
+    cart[existingIndex].quantity += quantity;
+    
+    // Update file if a new one is provided
+    if (file) {
+      cart[existingIndex].file = file;
+      cart[existingIndex].fileName = file.name;
+    }
+  } else {
+    // Add new item
+    const cartItem = {
+      name,
+      price,
+      quantity,
+      file: file || null,
+      fileName: file ? file.name : null
+    };
+    
+    cart.push(cartItem);
+  }
+  
+  // Reset file input
+  fileInput.value = '';
+  const textSpan = document.getElementById(`${fileId}-text`);
+  textSpan.textContent = 'Upload File';
+  
+  // Reset quantity to 1
+  document.getElementById(qtyId).value = 1;
+  
+  // Save to localStorage
+  saveCartToStorage();
+  
+  // Update UI
+  updateCart();
+  
+  // Show confirmation
+  showAlert(`${name} added to cart!`);
+}
+
+function saveCartToStorage() {
+  // Convert files to base64 for storage
+  const cartForStorage = cart.map(item => {
+    const itemCopy = {...item};
+    // Remove file object (can't store in localStorage)
+    delete itemCopy.file;
+    return itemCopy;
+  });
+  
+  localStorage.setItem('adlerCart', JSON.stringify(cartForStorage));
+}
+
+function updateCart() {
+  const list = document.getElementById("cart-items");
+  const total = document.getElementById("cart-total");
+  const count = document.getElementById("cart-count");
+  const emptyCart = document.getElementById("cart-empty");
+  
+  list.innerHTML = "";
+  let sum = 0;
+  
+  if (cart.length === 0) {
+    emptyCart.style.display = 'block';
+    total.textContent = '';
+  } else {
+    emptyCart.style.display = 'none';
+    
+    cart.forEach((item, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-qty">Quantity: ${item.quantity}</div>
+          ${item.fileName ? `<div style="font-size:0.8rem;color:#3498DB;"><i class="fas fa-file-prescription"></i> ${item.fileName}</div>` : ''}
+        </div>
+        <div class="cart-item-price">ZMW ${item.price * item.quantity}</div>
+        <button class="remove-item" onclick="removeFromCart(${index})" title="Remove item">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      list.appendChild(li);
+      sum += item.price * item.quantity;
+    });
+    
+    total.textContent = `Total: ZMW ${sum}`;
+  }
+  
+  count.textContent = cart.length;
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveCartToStorage();
+  updateCart();
+  showAlert('Item removed from cart');
+}
+
+function clearCart() {
+  if (cart.length === 0) return;
+  
+  if (confirm("Are you sure you want to clear your cart?")) {
+    cart = [];
+    localStorage.removeItem('adlerCart');
+    updateCart();
+    showAlert('Cart cleared');
+  }
+}
+
+function toggleCart() {
+  const cartPanel = document.getElementById("cart-panel");
+  const overlay = document.getElementById("overlay");
+  
+  cartPanel.classList.toggle("open");
+  overlay.classList.toggle("active");
+  
+  // Prevent body scrolling when cart is open
+  document.body.style.overflow = cartPanel.classList.contains("open") ? "hidden" : "";
+}
+
+function showAlert(message) {
+  const alert = document.getElementById("alert");
+  const alertText = document.getElementById("alert-text");
+  
+  alertText.textContent = message;
+  alert.classList.add("show");
+  
+  setTimeout(() => {
+    alert.classList.remove("show");
+  }, 3000);
+}
+
+async function sendToWhatsApp() {
+  if (cart.length === 0) {
+    showAlert("Your cart is empty");
+    return;
+  }
+  
+  // Show loading state
+  const whatsappBtn = document.querySelector('.btn-accent');
+  const originalHtml = whatsappBtn.innerHTML;
+  whatsappBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing Order...';
+  whatsappBtn.disabled = true;
+  
+  // Build order message
+  let message = `*NEW ORDER - Adler Pharmaceuticals*%0A%0A`;
+  message += `*Customer Details:*%0A`;
+  message += `Name: [Please provide your name]%0A`;
+  message += `Phone: [Please provide your phone]%0A`;
+  message += `Address: [Please provide delivery address]%0A%0A`;
+  message += `*Order Items:*%0A`;
+  
+  cart.forEach((item, index) => {
+    message += `${index + 1}. ${item.name} x${item.quantity} = ZMW ${item.price * item.quantity}%0A`;
+    if (item.fileName) {
+      message += `   📎 Prescription: ${item.fileName}%0A`;
+    }
+  });
+  
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  message += `%0A*Total Amount: ZMW ${total}*%0A%0A`;
+  message += `*Additional Notes:*%0A[Any additional instructions or notes]%0A%0A`;
+  message += `_This order was placed via Adler Pharmaceuticals website._`;
+  
+  // Reset button
+  setTimeout(() => {
+    whatsappBtn.innerHTML = originalHtml;
+    whatsappBtn.disabled = false;
+    
+    // Open WhatsApp
+    window.open(`https://wa.me/${PHONE_NUMBER}?text=${message}`, "_blank");
+    
+    // Optional: Clear cart after order
+    // cart = [];
+    // updateCart();
+    // toggleCart();
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
