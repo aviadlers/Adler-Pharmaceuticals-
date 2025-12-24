@@ -7,17 +7,24 @@
   <title>Adler Pharmaceuticals - Your Health, Our Priority</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
       --primary: #1A5276;
-      --secondary: #3498DB;
-      --accent: #2ECC71;
+      --primary-light: #3498DB;
+      --primary-dark: #154360;
+      --secondary: #2ECC71;
+      --accent: #F39C12;
       --dark: #2C3E50;
       --light: #F8F9FA;
       --gray: #7F8C8D;
       --border: #E1E8ED;
       --shadow: 0 8px 30px rgba(0,0,0,0.08);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
       --radius: 12px;
+      --danger: #E74C3C;
+      --success: #27AE60;
+      --warning: #F1C40F;
     }
     
     * {
@@ -28,14 +35,15 @@
     
     body {
       font-family: 'Inter', sans-serif;
-      margin: 0;
       background: var(--light);
       color: var(--dark);
       line-height: 1.6;
+      min-height: 100vh;
     }
     
+    /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: white;
       padding: 1.5rem 2rem;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -48,7 +56,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 0 auto;
     }
     
@@ -56,6 +64,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
     }
     
     .logo i {
@@ -74,107 +83,221 @@
       margin-top: 4px;
     }
     
-    .contact-info {
-      text-align: right;
-      font-size: 0.9rem;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
     }
     
-    .contact-info i {
-      margin-right: 5px;
+    .btn-emergency {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
     }
     
+    .btn-emergency:hover {
+      background: #c0392b;
+      transform: translateY(-2px);
+    }
+    
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: white;
+      transition: transform 0.3s;
+    }
+    
+    .cart-icon:hover {
+      transform: scale(1.1);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+    
+    .active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Hero Section */
     .hero {
-      background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(52, 152, 219, 0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(52, 152, 219, 0.9)), 
+                  url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
       background-size: cover;
       background-position: center;
       color: white;
       padding: 4rem 2rem;
       text-align: center;
+      margin-bottom: 3rem;
     }
     
     .hero h2 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
     }
     
     .hero p {
-      font-size: 1.2rem;
-      max-width: 700px;
+      font-size: 1.3rem;
+      max-width: 800px;
       margin: 0 auto 2rem;
       opacity: 0.95;
     }
     
+    /* Products Section */
     .products-section {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 3rem auto;
       padding: 0 2rem;
     }
     
     .section-title {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
       color: var(--primary);
     }
     
     .section-title h2 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
     }
     
     .section-title p {
       color: var(--gray);
-      max-width: 600px;
+      max-width: 700px;
       margin: 0 auto;
+      font-size: 1.1rem;
     }
     
-    .products {
+    /* Filter and Search */
+    .filter-search {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-search input,
+    .filter-search select {
+      flex: 1;
+      min-width: 250px;
+      padding: 14px 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      background: white;
+      color: var(--dark);
+      transition: all 0.3s;
+    }
+    
+    .filter-search input:focus,
+    .filter-search select:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(26, 82, 118, 0.2);
+    }
+    
+    /* Product Grid */
+    .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 4rem;
     }
     
     .product-card {
       background: white;
       border-radius: var(--radius);
-      padding: 1.5rem;
-      text-align: center;
+      overflow: hidden;
       box-shadow: var(--shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: all 0.3s ease;
       border: 1px solid var(--border);
+      height: 100%;
       display: flex;
       flex-direction: column;
-      height: 100%;
     }
     
     .product-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 2;
     }
     
     .product-img {
       width: 100%;
-      height: 180px;
-      object-fit: contain;
-      margin-bottom: 1.5rem;
-      border-radius: 8px;
-      background: #F8F9FA;
-      padding: 1rem;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
     }
     
-    .product-card h3 {
-      margin: 0.5rem 0;
-      font-size: 1.3rem;
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    
+    .product-info {
+      padding: 1.8rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .product-name {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
       color: var(--dark);
+      font-weight: 700;
     }
     
     .product-price {
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.6rem;
+      font-weight: 800;
       color: var(--primary);
-      margin: 0.5rem 0;
+      margin-bottom: 1rem;
     }
     
     .product-description {
@@ -184,271 +307,587 @@
       flex-grow: 1;
     }
     
+    .stock-status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    
+    .in-stock {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid var(--success);
+    }
+    
+    .low-stock {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid var(--warning);
+    }
+    
+    .out-of-stock {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid var(--danger);
+    }
+    
+    /* Product Detail Page */
+    .product-detail-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      background: white;
+      border: 2px solid var(--border);
+      transition: all 0.3s;
+    }
+    
+    .back-btn:hover {
+      background: var(--light);
+      transform: translateX(-5px);
+    }
+    
+    .product-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: white;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    
+    @media (max-width: 992px) {
+      .product-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Image Slider */
+    .product-slider {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+    
+    .slider-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+    
+    .slider-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 1rem;
+      z-index: 3;
+    }
+    
+    .slider-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    
+    .slider-btn:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+    
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+    
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .slider-dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
+    }
+    
+    /* Product Info */
+    .product-info-detail h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    .price-detail {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    
     .quantity-control {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 1rem 0;
+      gap: 1rem;
+      margin: 2rem 0;
     }
     
     .qty-btn {
-      width: 36px;
-      height: 36px;
+      width: 48px;
+      height: 48px;
       background: var(--light);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1.2rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1.5rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .qty-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
     }
     
     .qty-input {
-      width: 60px;
-      height: 36px;
+      width: 80px;
+      height: 48px;
       text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      margin: 0 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1.2rem;
       font-weight: 600;
     }
     
-    .prescription-upload {
-      margin: 1rem 0;
-      text-align: left;
-    }
-    
-    .prescription-upload label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      color: var(--dark);
-      font-weight: 500;
-    }
-    
-    .file-input-wrapper {
-      position: relative;
-      overflow: hidden;
-      display: inline-block;
-      width: 100%;
-    }
-    
-    .file-input-wrapper input[type=file] {
-      position: absolute;
-      left: 0;
-      top: 0;
-      opacity: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-    }
-    
-    .file-input-btn {
+    .action-buttons {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 15px;
-      background: var(--light);
-      color: var(--dark);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s;
-      width: 100%;
-    }
-    
-    .file-input-btn:hover {
-      background: #e9ecef;
+      gap: 1rem;
+      margin-top: 2rem;
     }
     
     .btn {
-      padding: 12px 24px;
-      background: var(--primary);
-      color: white;
+      padding: 16px 32px;
       border: none;
-      border-radius: 8px;
+      border-radius: var(--radius);
       cursor: pointer;
       font-weight: 600;
-      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: all 0.3s;
-      width: 100%;
-      margin-top: 1rem;
-      font-size: 1rem;
+      gap: 10px;
+      flex: 1;
     }
     
-    .btn:hover {
-      background: var(--secondary);
-      transform: translateY(-2px);
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(26, 82, 118, 0.4);
+    }
+    
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(26, 82, 118, 0.6);
+    }
+    
+    .btn-success {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+    }
+    
+    .btn-success:hover {
+      background: #229954;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(39, 174, 96, 0.6);
     }
     
     .btn-accent {
       background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
     }
     
     .btn-accent:hover {
-      background: #27AE60;
+      background: #e67e22;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(243, 156, 18, 0.6);
     }
     
-    /* Floating Cart */
-    #cart-btn {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: var(--primary);
-      color: white;
-      padding: 16px 20px;
-      border-radius: 50px;
-      cursor: pointer;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      z-index: 2000;
+    /* Medical Information */
+    .medical-info {
+      background: #fff9e6;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .medical-info h3 {
+      color: #d35400;
+      margin-bottom: 1rem;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 10px;
+    }
+    
+    /* Cart Page */
+    .cart-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .cart-items {
+      margin-bottom: 3rem;
+    }
+    
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 1.8rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
       transition: all 0.3s;
     }
     
-    #cart-btn:hover {
-      background: var(--secondary);
-      transform: scale(1.05);
-    }
-    
-    #cart-count {
-      background: var(--accent);
-      color: white;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-    }
-    
-    #cart-panel {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: 100%;
-      max-width: 450px;
-      height: 100%;
-      background: white;
-      border-left: 1px solid var(--border);
-      padding: 1.5rem;
-      transition: right 0.4s ease;
-      z-index: 3000;
-      overflow-y: auto;
-      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
-    }
-    
-    #cart-panel.open { right: 0; }
-    
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    
-    .cart-header h3 {
-      font-size: 1.5rem;
-      color: var(--primary);
-    }
-    
-    .close-cart {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--gray);
-    }
-    
-    #cart-items {
-      list-style: none;
-      margin-bottom: 2rem;
-      padding-left: 0;
-    }
-    
-    #cart-items li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
+    .cart-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
     }
     
     .cart-item-info {
-      flex-grow: 1;
+      flex: 1;
     }
     
     .cart-item-name {
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    
-    .cart-item-qty {
-      color: var(--gray);
-      font-size: 0.9rem;
-    }
-    
-    .cart-item-price {
       font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-      margin-left: 1rem;
-    }
-    
-    .remove-item {
-      background: none;
-      border: none;
-      color: #E74C3C;
-      cursor: pointer;
-      margin-left: 10px;
+      margin-bottom: 0.5rem;
       font-size: 1.2rem;
     }
     
-    #cart-total {
-      font-weight: 700;
-      margin: 1.5rem 0;
-      font-size: 1.3rem;
-      text-align: right;
+    .cart-item-price {
       color: var(--primary);
+      font-weight: 700;
+      font-size: 1.2rem;
     }
     
-    .cart-actions {
+    .cart-item-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .cart-summary {
+      background: white;
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    
+    .cart-total {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2rem;
     }
     
     .empty-cart {
       text-align: center;
-      color: var(--gray);
-      padding: 2rem 0;
+      padding: 4rem;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px dashed var(--border);
     }
     
-    .overlay {
+    /* Thank You Page */
+    .thank-you-container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    
+    .order-summary {
+      background: white;
+      padding: 3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 2rem 0;
+      text-align: left;
+    }
+    
+    .order-id {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    /* Modals */
+    .modal {
+      display: none;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0,0,0,0.5);
-      z-index: 2999;
-      display: none;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      backdrop-filter: blur(5px);
     }
     
-    .overlay.active { display: block; }
+    .modal.active {
+      display: flex;
+    }
     
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalSlideIn 0.3s ease;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .modal-header {
+      padding: 2rem 2rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .modal-body {
+      padding: 1.5rem 2rem;
+    }
+    
+    .modal-footer {
+      padding: 1rem 2rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.3s;
+      background: none;
+      border: none;
+    }
+    
+    .modal-close:hover {
+      color: var(--primary);
+    }
+    
+    /* Emergency Contacts */
+    .emergency-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .emergency-contact {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: var(--light);
+      border-radius: var(--radius);
+      border-left: 5px solid var(--danger);
+      transition: all 0.3s;
+    }
+    
+    .emergency-contact:hover {
+      transform: translateX(10px);
+    }
+    
+    .emergency-contact i {
+      font-size: 2rem;
+      color: var(--danger);
+    }
+    
+    /* Quick Order Form */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(26, 82, 118, 0.2);
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .terms-agreement {
+      padding: 1.5rem;
+      background: var(--light);
+      border-radius: var(--radius);
+      margin: 1.5rem 0;
+    }
+    
+    .terms-agreement label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 500;
+    }
+    
+    .terms-agreement input {
+      margin-top: 5px;
+    }
+    
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      padding: 1.2rem 2rem;
+      background: var(--success);
+      color: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.error {
+      background: var(--danger);
+    }
+    
+    .notification.warning {
+      background: var(--warning);
+    }
+    
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 4000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+    
+    .loading-overlay.active {
+      display: flex;
+    }
+    
+    /* Footer */
     footer {
       background: var(--dark);
       color: white;
@@ -457,21 +896,21 @@
     }
     
     .footer-container {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
+      gap: 3rem;
     }
     
     .footer-section h4 {
-      margin-bottom: 1.2rem;
-      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
     }
     
     .footer-section p, .footer-section a {
       color: #BDC3C7;
-      margin-bottom: 0.8rem;
+      margin-bottom: 1rem;
       display: block;
       text-decoration: none;
     }
@@ -483,484 +922,1222 @@
     .copyright {
       text-align: center;
       padding-top: 2rem;
-      margin-top: 2rem;
+      margin-top: 3rem;
       border-top: 1px solid rgba(255,255,255,0.1);
       color: #95A5A6;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
     
-    .alert {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 15px 20px;
-      background: var(--accent);
-      color: white;
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      z-index: 4000;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transform: translateX(150%);
-      transition: transform 0.3s ease;
-    }
-    
-    .alert.show {
-      transform: translateX(0);
-    }
-    
+    /* Responsive Design */
     @media (max-width: 768px) {
       .header-container {
         flex-direction: column;
+        gap: 1.5rem;
         text-align: center;
-        gap: 1rem;
       }
       
-      .contact-info {
-        text-align: center;
+      .header-actions {
+        width: 100%;
+        justify-content: center;
       }
       
       .hero h2 {
-        font-size: 2rem;
+        font-size: 2.2rem;
       }
       
-      #cart-panel {
-        width: 100%;
-        max-width: 100%;
+      .product-detail {
+        padding: 1.5rem;
       }
       
-      .products {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .form-row {
+        flex-direction: column;
+      }
+      
+      .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      
+      .cart-item-actions {
+        justify-content: center;
+      }
+      
+      .filter-search {
+        flex-direction: column;
+      }
+      
+      .filter-search input,
+      .filter-search select {
+        min-width: 100%;
       }
     }
     
     @media (max-width: 480px) {
-      .products {
-        grid-template-columns: 1fr;
-      }
-      
       .hero {
         padding: 3rem 1rem;
       }
       
-      .hero h2 {
-        font-size: 1.7rem;
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .product-detail {
+        padding: 1rem;
+      }
+      
+      .modal-content {
+        margin: 0.5rem;
       }
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-container">
-    <div class="logo">
-      <i class="fas fa-clinic-medical"></i>
-      <div>
-        <h1>Adler Pharmaceuticals</h1>
-        <div class="tagline">Your Health, Our Priority</div>
-      </div>
-    </div>
-    <div class="contact-info">
-      <p><i class="fas fa-phone-alt"></i> Call us: +260 211 123 456</p>
-      <p><i class="fas fa-clock"></i> Mon-Fri: 8AM-6PM, Sat: 9AM-1PM</p>
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div>
+      <i class="fas fa-spinner fa-spin fa-3x" style="margin-bottom: 20px;"></i>
+      <p>Processing your order...</p>
     </div>
   </div>
-</header>
 
-<section class="hero">
-  <h2>Quality Medications for a Healthier Zambia</h2>
-  <p>Trusted pharmaceutical products delivered with care. Prescription medicines require valid doctor's prescription.</p>
-</section>
-
-<section class="products-section">
-  <div class="section-title">
-    <h2>Featured Products</h2>
-    <p>Browse our selection of trusted medications. All prescription items require upload of valid prescription.</p>
+  <!-- Notification -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notificationText">Product added to cart!</span>
   </div>
-  
-  <div class="products">
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Paracetamol" class="product-img">
-      <h3>Paracetamol 500mg</h3>
-      <div class="product-price">ZMW 25</div>
-      <p class="product-description">Fast-acting pain reliever and fever reducer. Pack of 20 tablets.</p>
-      
-      <div class="quantity-control">
-        <button class="qty-btn" onclick="adjustQuantity('paracetamol', -1)">-</button>
-        <input type="number" id="qty-paracetamol" class="qty-input" min="1" value="1" max="10">
-        <button class="qty-btn" onclick="adjustQuantity('paracetamol', 1)">+</button>
+
+  <!-- Emergency Contacts Modal -->
+  <div class="modal" id="emergencyModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('emergencyModal')">&times;</button>
+      <div class="modal-header">
+        <h2><i class="fas fa-phone-alt"></i> Emergency Contacts</h2>
+        <p>For medical emergencies, contact immediately:</p>
       </div>
       
-      <div class="prescription-upload">
-        <label>Prescription (if required):</label>
-        <div class="file-input-wrapper">
-          <button class="file-input-btn">
-            <i class="fas fa-upload"></i>
-            <span id="file-paracetamol-text">Upload File</span>
-          </button>
-          <input type="file" id="file-paracetamol" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('paracetamol')">
+      <div class="modal-body">
+        <div class="emergency-contacts">
+          <div class="emergency-contact">
+            <i class="fas fa-hospital"></i>
+            <div>
+              <h4>Emergency Services</h4>
+              <p>999 / 112</p>
+            </div>
+          </div>
+          <div class="emergency-contact">
+            <i class="fas fa-ambulance"></i>
+            <div>
+              <h4>Ambulance Services</h4>
+              <p>+260 211 999 999</p>
+            </div>
+          </div>
+          <div class="emergency-contact">
+            <i class="fas fa-prescription-bottle-alt"></i>
+            <div>
+              <h4>Pharmacy Hotline</h4>
+              <p>+260 211 123 456</p>
+            </div>
+          </div>
+          <div class="emergency-contact">
+            <i class="fas fa-clinic-medical"></i>
+            <div>
+              <h4>24/7 Medical Advice</h4>
+              <p>+260 211 555 555</p>
+            </div>
+          </div>
         </div>
       </div>
       
-      <button class="btn" onclick="addToCart('Paracetamol 500mg', 25, 'qty-paracetamol', 'file-paracetamol')">
-        <i class="fas fa-cart-plus"></i> Add to Order
-      </button>
+      <div class="modal-footer">
+        <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('emergencyModal')">Close</button>
+      </div>
     </div>
-    
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Amoxicillin" class="product-img">
-      <h3>Amoxicillin 250mg</h3>
-      <div class="product-price">ZMW 50</div>
-      <p class="product-description">Antibiotic for bacterial infections. Prescription required. Capsules, pack of 12.</p>
-      
-      <div class="quantity-control">
-        <button class="qty-btn" onclick="adjustQuantity('amoxicillin', -1)">-</button>
-        <input type="number" id="qty-amoxicillin" class="qty-input" min="1" value="1" max="10">
-        <button class="qty-btn" onclick="adjustQuantity('amoxicillin', 1)">+</button>
+  </div>
+
+  <!-- Age Verification Modal -->
+  <div class="modal" id="ageVerificationModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('ageVerificationModal')">&times;</button>
+      <div class="modal-header">
+        <h2><i class="fas fa-exclamation-triangle"></i> Age Verification Required</h2>
+        <p>This medication requires you to be 18 years or older.</p>
       </div>
       
-      <div class="prescription-upload">
-        <label>Prescription (required):</label>
-        <div class="file-input-wrapper">
-          <button class="file-input-btn">
-            <i class="fas fa-upload"></i>
-            <span id="file-amoxicillin-text">Upload File</span>
-          </button>
-          <input type="file" id="file-amoxicillin" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('amoxicillin')">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="ageInput">Your Age</label>
+          <input type="number" id="ageInput" min="1" max="120" placeholder="Enter your age">
+        </div>
+        
+        <div class="terms-agreement">
+          <label>
+            <input type="checkbox" id="ageConsent">
+            I confirm that I have consulted with a healthcare professional
+          </label>
         </div>
       </div>
       
-      <button class="btn" onclick="addToCart('Amoxicillin 250mg', 50, 'qty-amoxicillin', 'file-amoxicillin')">
-        <i class="fas fa-cart-plus"></i> Add to Order
-      </button>
+      <div class="modal-footer">
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="verifyAge()">Confirm Age</button>
+        </div>
+      </div>
     </div>
-    
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cough Syrup" class="product-img">
-      <h3>Cough Syrup 100ml</h3>
-      <div class="product-price">ZMW 40</div>
-      <p class="product-description">Relieves cough and chest congestion. Suitable for adults and children over 6.</p>
-      
-      <div class="quantity-control">
-        <button class="qty-btn" onclick="adjustQuantity('cough', -1)">-</button>
-        <input type="number" id="qty-cough" class="qty-input" min="1" value="1" max="10">
-        <button class="qty-btn" onclick="adjustQuantity('cough', 1)">+</button>
+  </div>
+
+  <!-- Quick Order Modal -->
+  <div class="modal" id="quickOrderModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('quickOrderModal')">&times;</button>
+      <div class="modal-header">
+        <h2><i class="fas fa-bolt"></i> Complete Your Order</h2>
+        <p>Fill in your details for delivery</p>
       </div>
       
-      <div class="prescription-upload">
-        <label>Prescription (if required):</label>
-        <div class="file-input-wrapper">
-          <button class="file-input-btn">
-            <i class="fas fa-upload"></i>
-            <span id="file-cough-text">Upload File</span>
-          </button>
-          <input type="file" id="file-cough" accept=".jpg,.jpeg,.png,.pdf" onchange="updateFileName('cough')">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="quickName">Full Name *</label>
+          <input type="text" id="quickName" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="quickPhone">WhatsApp Number *</label>
+          <input type="tel" id="quickPhone" placeholder="e.g., 0974867751" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="quickLocation">Delivery Area *</label>
+            <select id="quickLocation" required>
+              <option value="">Select area</option>
+              <option value="Lusaka CBD">Lusaka CBD</option>
+              <option value="Woodlands">Woodlands</option>
+              <option value="Longacres">Longacres</option>
+              <option value="Kabulonga">Kabulonga</option>
+              <option value="Rhodes Park">Rhodes Park</option>
+              <option value="Other">Other Area</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="quickDelivery">Delivery Time *</label>
+          <select id="quickDelivery" required>
+            <option value="asap">As Soon As Possible</option>
+            <option value="morning">Morning (8 AM - 12 PM)</option>
+            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+            <option value="evening">Evening (4 PM - 8 PM)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="deliveryInstructions">Delivery Instructions</label>
+          <textarea id="deliveryInstructions" placeholder="Specific instructions for delivery..." rows="3"></textarea>
+        </div>
+        
+        <div class="terms-agreement">
+          <label>
+            <input type="checkbox" id="quickAgree" required>
+            I agree to the Terms of Service and confirm I have a valid prescription where required
+          </label>
         </div>
       </div>
       
-      <button class="btn" onclick="addToCart('Cough Syrup 100ml', 40, 'qty-cough', 'file-cough')">
-        <i class="fas fa-cart-plus"></i> Add to Order
-      </button>
-    </div>
-  </div>
-</section>
-
-<div id="cart-btn" onclick="toggleCart()">
-  <i class="fas fa-shopping-cart"></i>
-  <span id="cart-count">0</span>
-  <span>View Order</span>
-</div>
-
-<div id="cart-panel">
-  <div class="cart-header">
-    <h3>Your Order Summary</h3>
-    <button class="close-cart" onclick="toggleCart()">&times;</button>
-  </div>
-  
-  <ul id="cart-items">
-    <!-- Cart items will be inserted here -->
-  </ul>
-  
-  <div id="cart-empty" class="empty-cart">
-    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
-    <p>Your cart is empty</p>
-    <p>Add products from above</p>
-  </div>
-  
-  <p id="cart-total"></p>
-  
-  <div class="cart-actions">
-    <button class="btn btn-accent" onclick="sendToWhatsApp()">
-      <i class="fab fa-whatsapp"></i> Complete Order via WhatsApp
-    </button>
-    <button class="btn" onclick="clearCart()">
-      <i class="fas fa-trash-alt"></i> Clear Cart
-    </button>
-  </div>
-  
-  <div style="margin-top: 2rem; font-size: 0.9rem; color: var(--gray);">
-    <p><i class="fas fa-info-circle"></i> Note: Prescription medications require valid doctor's prescription. Our pharmacist will verify your order.</p>
-  </div>
-</div>
-
-<div id="overlay" class="overlay" onclick="toggleCart()"></div>
-
-<div id="alert" class="alert">
-  <i class="fas fa-check-circle"></i>
-  <span id="alert-text">Product added to cart!</span>
-</div>
-
-<footer>
-  <div class="footer-container">
-    <div class="footer-section">
-      <h4>Adler Pharmaceuticals</h4>
-      <p>Providing quality healthcare products to Zambia since 2010. Your health and safety are our top priorities.</p>
-    </div>
-    
-    <div class="footer-section">
-      <h4>Contact Us</h4>
-      <p><i class="fas fa-map-marker-alt"></i> 123 Health Street, Lusaka, Zambia</p>
-      <p><i class="fas fa-phone"></i> +260 211 123 456</p>
-      <p><i class="fas fa-envelope"></i> info@adlerpharma.co.zm</p>
-    </div>
-    
-    <div class="footer-section">
-      <h4>Business Hours</h4>
-      <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
-      <p>Saturday: 9:00 AM - 1:00 PM</p>
-      <p>Sunday: Closed</p>
-    </div>
-  </div>
-  
-  <div class="copyright">
-    &copy; 2023 Adler Pharmaceuticals. All rights reserved. | This site is for demonstration purposes only.
-  </div>
-</footer>
-
-<script>
-let cart = [];
-const PHONE_NUMBER = "260971234567"; // Replace with actual WhatsApp number
-
-// Initialize cart from localStorage if available
-window.addEventListener('DOMContentLoaded', () => {
-  const savedCart = localStorage.getItem('adlerCart');
-  if (savedCart) {
-    try {
-      cart = JSON.parse(savedCart);
-      updateCart();
-    } catch(e) {
-      console.error("Error loading cart from storage:", e);
-    }
-  }
-});
-
-function adjustQuantity(productId, change) {
-  const input = document.getElementById(`qty-${productId}`);
-  let value = parseInt(input.value) + change;
-  if (value < 1) value = 1;
-  if (value > 10) value = 10;
-  input.value = value;
-}
-
-function updateFileName(productId) {
-  const fileInput = document.getElementById(`file-${productId}`);
-  const textSpan = document.getElementById(`file-${productId}-text`);
-  
-  if (fileInput.files.length > 0) {
-    const fileName = fileInput.files[0].name;
-    textSpan.textContent = fileName.length > 15 ? fileName.substring(0, 15) + '...' : fileName;
-  } else {
-    textSpan.textContent = 'Upload File';
-  }
-}
-
-async function addToCart(name, price, qtyId, fileId) {
-  const quantity = parseInt(document.getElementById(qtyId).value);
-  const fileInput = document.getElementById(fileId);
-  const file = fileInput.files[0];
-  
-  // Check if item already exists in cart
-  const existingIndex = cart.findIndex(item => item.name === name);
-  
-  if (existingIndex > -1) {
-    // Update existing item
-    cart[existingIndex].quantity += quantity;
-    
-    // Update file if a new one is provided
-    if (file) {
-      cart[existingIndex].file = file;
-      cart[existingIndex].fileName = file.name;
-    }
-  } else {
-    // Add new item
-    const cartItem = {
-      name,
-      price,
-      quantity,
-      file: file || null,
-      fileName: file ? file.name : null
-    };
-    
-    cart.push(cartItem);
-  }
-  
-  // Reset file input
-  fileInput.value = '';
-  const textSpan = document.getElementById(`${fileId}-text`);
-  textSpan.textContent = 'Upload File';
-  
-  // Reset quantity to 1
-  document.getElementById(qtyId).value = 1;
-  
-  // Save to localStorage
-  saveCartToStorage();
-  
-  // Update UI
-  updateCart();
-  
-  // Show confirmation
-  showAlert(`${name} added to cart!`);
-}
-
-function saveCartToStorage() {
-  // Convert files to base64 for storage
-  const cartForStorage = cart.map(item => {
-    const itemCopy = {...item};
-    // Remove file object (can't store in localStorage)
-    delete itemCopy.file;
-    return itemCopy;
-  });
-  
-  localStorage.setItem('adlerCart', JSON.stringify(cartForStorage));
-}
-
-function updateCart() {
-  const list = document.getElementById("cart-items");
-  const total = document.getElementById("cart-total");
-  const count = document.getElementById("cart-count");
-  const emptyCart = document.getElementById("cart-empty");
-  
-  list.innerHTML = "";
-  let sum = 0;
-  
-  if (cart.length === 0) {
-    emptyCart.style.display = 'block';
-    total.textContent = '';
-  } else {
-    emptyCart.style.display = 'none';
-    
-    cart.forEach((item, index) => {
-      const li = document.createElement("li");
-      li.innerHTML = `
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-qty">Quantity: ${item.quantity}</div>
-          ${item.fileName ? `<div style="font-size:0.8rem;color:#3498DB;"><i class="fas fa-file-prescription"></i> ${item.fileName}</div>` : ''}
-        </div>
-        <div class="cart-item-price">ZMW ${item.price * item.quantity}</div>
-        <button class="remove-item" onclick="removeFromCart(${index})" title="Remove item">
-          <i class="fas fa-times"></i>
+      <div class="modal-footer">
+        <button class="btn btn-success" style="width: 100%;" onclick="processQuickOrder()">
+          <i class="fab fa-whatsapp"></i> Send Order via WhatsApp
         </button>
-      `;
-      list.appendChild(li);
-      sum += item.price * item.quantity;
-    });
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo" onclick="showPage('home')">
+        <i class="fas fa-prescription-bottle-alt"></i>
+        <div>
+          <h1>Adler Pharmaceuticals</h1>
+          <div class="tagline">Your Health, Our Priority</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-emergency" onclick="openModal('emergencyModal')">
+          <i class="fas fa-phone-alt"></i> Emergency
+        </button>
+        <div class="cart-icon" onclick="showPage('cartPage')">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Home / Product Grid Page -->
+  <div id="home" class="page active">
+    <section class="hero">
+      <h2>Quality Medications for a Healthier Zambia</h2>
+      <p>Trusted pharmaceutical products delivered with care. Prescription medicines require valid doctor's prescription.</p>
+      <button class="btn btn-primary" onclick="scrollToProducts()">
+        <i class="fas fa-shopping-cart"></i> Shop Medications
+      </button>
+    </section>
+
+    <div class="products-section">
+      <div class="section-title">
+        <h2>Our Featured Products</h2>
+        <p>Browse our selection of trusted medications. All prescription items require upload of valid prescription.</p>
+      </div>
+
+      <div class="medical-info">
+        <h3><i class="fas fa-exclamation-triangle"></i> Important Medical Disclaimer</h3>
+        <p>Before ordering any medication, please note:</p>
+        <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+          <li>Always consult with a healthcare professional before using any medication</li>
+          <li>Read all instructions, warnings, and dosage information carefully</li>
+          <li>Keep medications out of reach of children and store properly</li>
+          <li>Report any adverse effects to a healthcare provider immediately</li>
+        </ul>
+      </div>
+
+      <div class="filter-search">
+        <input type="text" id="searchInput" placeholder="Search medications..." oninput="filterProducts()">
+        <select id="categoryFilter" onchange="filterProducts()">
+          <option value="all">All Categories</option>
+          <option value="Pain Relief">Pain Relief</option>
+          <option value="Antibiotics">Antibiotics</option>
+          <option value="Cough & Cold">Cough & Cold</option>
+          <option value="First Aid">First Aid</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </div>
+
+  <!-- Product Detail Page -->
+  <div id="productPage" class="page">
+    <div class="product-detail-container">
+      <button onclick="showPage('home')" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Products
+      </button>
+      
+      <div class="product-detail">
+        <div class="product-slider">
+          <div class="slider-container">
+            <div class="slider-track" id="sliderTrack"></div>
+            <div class="slider-nav">
+              <button class="slider-btn" onclick="prevSlide()">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="slider-btn" onclick="nextSlide()">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+        
+        <div class="product-info-detail">
+          <h2 id="prodName"></h2>
+          <div class="price-detail" id="prodPrice"></div>
+          <div id="prodStock" class="stock-status"></div>
+          
+          <div class="medical-info">
+            <h3><i class="fas fa-info-circle"></i> Product Information</h3>
+            <p id="prodDescription"></p>
+            <p><strong>Dosage:</strong> <span id="prodDosage"></span></p>
+            <p><strong>Side Effects:</strong> <span id="prodSideEffects"></span></p>
+            <p><strong>Warnings:</strong> <span id="prodWarnings"></span></p>
+            <p><strong>Storage:</strong> <span id="prodStorage"></span></p>
+          </div>
+          
+          <div class="quantity-control">
+            <button class="qty-btn" onclick="adjustQuantity('detail', -1)">-</button>
+            <input type="number" id="prodQty" class="qty-input" min="1" value="1" max="10">
+            <button class="qty-btn" onclick="adjustQuantity('detail', 1)">+</button>
+            <span style="font-weight: 600; margin-left: 1rem;">Total: <span id="prodTotal">K0</span></span>
+          </div>
+          
+          <div class="action-buttons">
+            <button onclick="addToCartFromDetail()" class="btn btn-success">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+            <button onclick="quickOrderFromDetail()" class="btn btn-accent">
+              <i class="fas fa-bolt"></i> Quick Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cartPage" class="page">
+    <div class="cart-container">
+      <button onclick="showPage('home')" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Continue Shopping
+      </button>
+      
+      <h2><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h2>
+      
+      <div class="cart-items" id="cartItems">
+        <!-- Cart items will be inserted here -->
+      </div>
+      
+      <div class="cart-summary">
+        <div class="cart-total" id="cartTotal">Total: ZMW 0</div>
+        <button onclick="openModal('quickOrderModal')" class="btn btn-success" style="width: 100%;">
+          <i class="fab fa-whatsapp"></i> Complete Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thank You Page -->
+  <div id="thankYou" class="page">
+    <div class="thank-you-container">
+      <h2><i class="fas fa-check-circle" style="color: var(--success); font-size: 3rem; margin-bottom: 1rem;"></i></h2>
+      <h2>Thank You For Your Order! 🎉</h2>
+      <p>Your order has been successfully placed and will be processed shortly.</p>
+      
+      <div class="order-summary" id="orderSummary">
+        <!-- Order summary will be inserted here -->
+      </div>
+      
+      <div class="action-buttons">
+        <button onclick="showPage('home')" class="btn btn-primary">
+          <i class="fas fa-redo"></i> Shop More Products
+        </button>
+        <button onclick="showPage('cartPage')" class="btn btn-accent">
+          <i class="fas fa-shopping-cart"></i> View Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Adler Pharmaceuticals</h4>
+        <p>Providing quality healthcare products to Zambia since 2010. Your health and safety are our top priorities.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Health Street, Lusaka, Zambia</p>
+        <p><i class="fas fa-phone"></i> +260 211 123 456</p>
+        <p><i class="fas fa-envelope"></i> info@adlerpharma.co.zm</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Business Hours</h4>
+        <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+        <p>Saturday: 9:00 AM - 1:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Emergency Services</h4>
+        <p>24/7 Emergency Hotline: +260 211 999 999</p>
+        <p>Ambulance: 999 / 112</p>
+        <p>Poison Control: +260 211 555 555</p>
+      </div>
+    </div>
     
-    total.textContent = `Total: ZMW ${sum}`;
-  }
-  
-  count.textContent = cart.length;
-}
+    <div class="copyright">
+      &copy; 2023 Adler Pharmaceuticals. All rights reserved. | This site is for demonstration purposes only.
+    </div>
+  </footer>
 
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  saveCartToStorage();
-  updateCart();
-  showAlert('Item removed from cart');
-}
+  <script>
+    // ===== CONFIGURATION =====
+    const ADMIN_PHONE = '260974867751'; // Replace with your WhatsApp number
+    const WHATSAPP_API_KEY = '7071944'; // CallMeBot API key
 
-function clearCart() {
-  if (cart.length === 0) return;
-  
-  if (confirm("Are you sure you want to clear your cart?")) {
-    cart = [];
-    localStorage.removeItem('adlerCart');
-    updateCart();
-    showAlert('Cart cleared');
-  }
-}
+    // Enhanced Products Database
+    const products = {
+      paracetamol: {
+        name: "Paracetamol 500mg",
+        price: 25,
+        description: "Fast-acting pain reliever and fever reducer. Effective for headaches, muscle aches, arthritis, backache, toothaches, colds, and fevers.",
+        dosage: "Adults: 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.",
+        sideEffects: "Rare when taken as directed. May cause skin rash, nausea, or stomach pain in sensitive individuals.",
+        warnings: "Do not take with other products containing paracetamol. Consult doctor if pain persists for more than 3 days.",
+        storage: "Store at room temperature away from moisture and heat. Keep out of reach of children.",
+        images: [
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ],
+        category: "Pain Relief",
+        requiresAgeVerification: false,
+        requiresPrescription: false,
+        stock: 45,
+        lowStockThreshold: 10
+      },
+      amoxicillin: {
+        name: "Amoxicillin 250mg Capsules",
+        price: 50,
+        description: "Broad-spectrum antibiotic used to treat various bacterial infections including ear infections, bladder infections, pneumonia, and skin infections.",
+        dosage: "As prescribed by doctor. Typically 1 capsule every 8 hours with plenty of water.",
+        sideEffects: "Nausea, vomiting, diarrhea, skin rash. Stop use and consult doctor if severe reactions occur.",
+        warnings: "PRESCRIPTION REQUIRED. Complete full course even if symptoms improve. Do not use if allergic to penicillin.",
+        storage: "Store in a cool, dry place. Protect from light and moisture.",
+        images: [
+          "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ],
+        category: "Antibiotics",
+        requiresAgeVerification: false,
+        requiresPrescription: true,
+        stock: 22,
+        lowStockThreshold: 5
+      },
+      cough_syrup: {
+        name: "Cough Syrup 100ml",
+        price: 40,
+        description: "Fast-acting cough suppressant and expectorant. Relieves dry cough and helps loosen chest congestion.",
+        dosage: "Adults: 10ml every 6 hours. Children 6-12: 5ml every 6 hours. Do not exceed 4 doses in 24 hours.",
+        sideEffects: "Drowsiness, dizziness, nausea. Avoid alcohol while taking this medication.",
+        warnings: "May cause drowsiness. Do not drive or operate machinery. Not for children under 6 years.",
+        storage: "Store at room temperature. Do not freeze. Shake well before use.",
+        images: [
+          "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ],
+        category: "Cough & Cold",
+        requiresAgeVerification: false,
+        requiresPrescription: false,
+        stock: 18,
+        lowStockThreshold: 5
+      },
+      first_aid_kit: {
+        name: "Premium First Aid Kit",
+        price: 120,
+        description: "Comprehensive first aid kit containing bandages, antiseptics, gloves, scissors, and essential medical supplies for emergencies.",
+        dosage: "Use as needed for minor injuries following included instructions.",
+        sideEffects: "None when used as directed.",
+        warnings: "For external use only. Seek professional medical help for serious injuries.",
+        storage: "Store in a dry, accessible location. Check expiration dates regularly.",
+        images: [
+          "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ],
+        category: "First Aid",
+        requiresAgeVerification: false,
+        requiresPrescription: false,
+        stock: 8,
+        lowStockThreshold: 2
+      },
+      ibuprofen: {
+        name: "Ibuprofen 400mg",
+        price: 35,
+        description: "Non-steroidal anti-inflammatory drug (NSAID) for relief of pain, inflammation, and fever.",
+        dosage: "1 tablet every 4-6 hours as needed for pain. Take with food or milk.",
+        sideEffects: "Upset stomach, heartburn, dizziness. May cause stomach bleeding if taken long-term.",
+        warnings: "Do not take if you have stomach ulcers or are pregnant. Consult doctor if using for more than 3 days.",
+        storage: "Store at room temperature away from moisture and heat.",
+        images: [
+          "https://images.unsplash.com/photo-1590301157283-8fbce4c40155?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+        ],
+        category: "Pain Relief",
+        requiresAgeVerification: false,
+        requiresPrescription: false,
+        stock: 30,
+        lowStockThreshold: 8
+      }
+    };
 
-function toggleCart() {
-  const cartPanel = document.getElementById("cart-panel");
-  const overlay = document.getElementById("overlay");
-  
-  cartPanel.classList.toggle("open");
-  overlay.classList.toggle("active");
-  
-  // Prevent body scrolling when cart is open
-  document.body.style.overflow = cartPanel.classList.contains("open") ? "hidden" : "";
-}
+    // ===== GLOBAL VARIABLES =====
+    let cart = JSON.parse(localStorage.getItem('adlerCart')) || {};
+    let selectedProduct = null;
+    let currentSlide = 0;
+    let pendingAction = null;
+    let orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
 
-function showAlert(message) {
-  const alert = document.getElementById("alert");
-  const alertText = document.getElementById("alert-text");
-  
-  alertText.textContent = message;
-  alert.classList.add("show");
-  
-  setTimeout(() => {
-    alert.classList.remove("show");
-  }, 3000);
-}
-
-async function sendToWhatsApp() {
-  if (cart.length === 0) {
-    showAlert("Your cart is empty");
-    return;
-  }
-  
-  // Show loading state
-  const whatsappBtn = document.querySelector('.btn-accent');
-  const originalHtml = whatsappBtn.innerHTML;
-  whatsappBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing Order...';
-  whatsappBtn.disabled = true;
-  
-  // Build order message
-  let message = `*NEW ORDER - Adler Pharmaceuticals*%0A%0A`;
-  message += `*Customer Details:*%0A`;
-  message += `Name: [Please provide your name]%0A`;
-  message += `Phone: [Please provide your phone]%0A`;
-  message += `Address: [Please provide delivery address]%0A%0A`;
-  message += `*Order Items:*%0A`;
-  
-  cart.forEach((item, index) => {
-    message += `${index + 1}. ${item.name} x${item.quantity} = ZMW ${item.price * item.quantity}%0A`;
-    if (item.fileName) {
-      message += `   📎 Prescription: ${item.fileName}%0A`;
+    // ===== PAGE FUNCTIONS =====
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      
+      if (pageId === 'home') renderProducts();
+      if (pageId === 'cartPage') renderCart();
+      updateCartCount();
     }
-  });
-  
-  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  message += `%0A*Total Amount: ZMW ${total}*%0A%0A`;
-  message += `*Additional Notes:*%0A[Any additional instructions or notes]%0A%0A`;
-  message += `_This order was placed via Adler Pharmaceuticals website._`;
-  
-  // Reset button
-  setTimeout(() => {
-    whatsappBtn.innerHTML = originalHtml;
-    whatsappBtn.disabled = false;
-    
-    // Open WhatsApp
-    window.open(`https://wa.me/${PHONE_NUMBER}?text=${message}`, "_blank");
-    
-    // Optional: Clear cart after order
-    // cart = [];
-    // updateCart();
-    // toggleCart();
-  }, 1000);
-}
-</script>
 
+    function scrollToProducts() {
+      document.querySelector('.products-section').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+    // ===== IMAGE SLIDER FUNCTIONS =====
+    function initSlider(images) {
+      const sliderTrack = document.getElementById('sliderTrack');
+      const sliderDots = document.getElementById('sliderDots');
+      
+      sliderTrack.innerHTML = '';
+      sliderDots.innerHTML = '';
+      
+      images.forEach((image, index) => {
+        const slide = document.createElement('div');
+        slide.className = 'slider-slide';
+        slide.innerHTML = `<img src="${image}" alt="Product Image ${index + 1}">`;
+        sliderTrack.appendChild(slide);
+        
+        const dot = document.createElement('div');
+        dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+        dot.onclick = () => goToSlide(index);
+        sliderDots.appendChild(dot);
+      });
+      
+      currentSlide = 0;
+      updateSlider();
+    }
+
+    function updateSlider() {
+      const sliderTrack = document.getElementById('sliderTrack');
+      const dots = document.querySelectorAll('.slider-dot');
+      
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      const product = products[selectedProduct];
+      currentSlide = (currentSlide + 1) % product.images.length;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      const product = products[selectedProduct];
+      currentSlide = (currentSlide - 1 + product.images.length) % product.images.length;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+
+    // ===== PRODUCT FUNCTIONS =====
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      
+      let hasProducts = false;
+      
+      for (let key in products) {
+        const product = products[key];
+        const stockStatus = checkStock(key, 1);
+        
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.onclick = () => openProductPage(key);
+        card.innerHTML = `
+          <span class="product-badge">${product.category}</span>
+          <img src="${product.images[0]}" alt="${product.name}" class="product-img">
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <div class="product-price">ZMW ${product.price}</div>
+            <p class="product-description">${product.description.substring(0, 100)}...</p>
+            <div class="stock-status ${stockStatus.class}">${stockStatus.message}</div>
+            <button class="btn btn-primary" onclick="event.stopPropagation(); openProductPage('${key}')">
+              <i class="fas fa-eye"></i> View Details
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+        hasProducts = true;
+      }
+      
+      if (!hasProducts) {
+        grid.innerHTML = '<p class="empty-cart">No products found matching your search.</p>';
+      }
+    }
+
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      
+      let hasProducts = false;
+      
+      for (let key in products) {
+        const product = products[key];
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                              product.description.toLowerCase().includes(searchTerm);
+        const matchesCategory = category === 'all' || product.category === category;
+        const stockStatus = checkStock(key, 1);
+        
+        if (matchesSearch && matchesCategory) {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.onclick = () => openProductPage(key);
+          card.innerHTML = `
+            <span class="product-badge">${product.category}</span>
+            <img src="${product.images[0]}" alt="${product.name}" class="product-img">
+            <div class="product-info">
+              <h3 class="product-name">${product.name}</h3>
+              <div class="product-price">ZMW ${product.price}</div>
+              <p class="product-description">${product.description.substring(0, 100)}...</p>
+              <div class="stock-status ${stockStatus.class}">${stockStatus.message}</div>
+              <button class="btn btn-primary" onclick="event.stopPropagation(); openProductPage('${key}')">
+                <i class="fas fa-eye"></i> View Details
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+          hasProducts = true;
+        }
+      }
+      
+      if (!hasProducts) {
+        grid.innerHTML = '<p class="empty-cart">No products found matching your search.</p>';
+      }
+    }
+
+    function openProductPage(key) {
+      selectedProduct = key;
+      const product = products[key];
+      const stockStatus = checkStock(key, 1);
+      
+      document.getElementById('prodName').textContent = product.name;
+      document.getElementById('prodPrice').textContent = `ZMW ${product.price}`;
+      document.getElementById('prodQty').value = 1;
+      document.getElementById('prodTotal').textContent = `ZMW ${product.price}`;
+      document.getElementById('prodStock').textContent = stockStatus.message;
+      document.getElementById('prodStock').className = `stock-status ${stockStatus.class}`;
+      
+      document.getElementById('prodDescription').textContent = product.description;
+      document.getElementById('prodDosage').textContent = product.dosage;
+      document.getElementById('prodSideEffects').textContent = product.sideEffects;
+      document.getElementById('prodWarnings').textContent = product.warnings;
+      document.getElementById('prodStorage').textContent = product.storage;
+      
+      initSlider(product.images);
+      showPage('productPage');
+    }
+
+    function adjustQuantity(context, change) {
+      const input = context === 'detail' 
+        ? document.getElementById('prodQty')
+        : document.getElementById(`qty-${context}`);
+      
+      let value = parseInt(input.value) + change;
+      if (value < 1) value = 1;
+      if (value > 10) value = 10;
+      input.value = value;
+      
+      if (context === 'detail') {
+        updateProdTotal();
+      }
+    }
+
+    function updateProdTotal() {
+      const qty = parseInt(document.getElementById('prodQty').value);
+      const price = products[selectedProduct].price;
+      document.getElementById('prodTotal').textContent = `ZMW ${qty * price}`;
+    }
+
+    // ===== CART FUNCTIONS =====
+    function addToCartFromDetail() {
+      const product = products[selectedProduct];
+      
+      if (product.requiresAgeVerification) {
+        if (!verifyAgeForProduct(selectedProduct)) {
+          pendingAction = 'addToCart';
+          return;
+        }
+      }
+      
+      const qty = parseInt(document.getElementById('prodQty').value);
+      addToCartDirect(selectedProduct, qty);
+    }
+
+    function addToCartDirect(productId, quantity) {
+      const stockCheck = checkStock(productId, quantity);
+      
+      if (!stockCheck.available) {
+        showNotification(stockCheck.message, true);
+        return;
+      }
+      
+      if (cart[productId]) {
+        cart[productId].qty += quantity;
+      } else {
+        cart[productId] = {
+          name: products[productId].name,
+          price: products[productId].price,
+          qty: quantity
+        };
+      }
+      
+      saveCart();
+      updateCartCount();
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+      showNotification(`${products[productId].name} added to cart!`);
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      cartItems.innerHTML = '';
+      
+      if (Object.keys(cart).length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--gray); margin-bottom: 1rem;"></i>
+            <h3>Your cart is empty</h3>
+            <p>Add some products to get started!</p>
+            <button onclick="showPage('home')" class="btn btn-primary" style="margin-top: 1.5rem;">
+              <i class="fas fa-shopping-bag"></i> Browse Products
+            </button>
+          </div>
+        `;
+        cartTotal.textContent = 'Total: ZMW 0';
+        return;
+      }
+      
+      let total = 0;
+      
+      for (let key in cart) {
+        const item = cart[key];
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">ZMW ${item.price} × ${item.qty} = ZMW ${itemTotal}</div>
+          </div>
+          <div class="cart-item-actions">
+            <button onclick="updateCartItem('${key}', -1)" class="btn btn-accent">
+              <i class="fas fa-minus"></i>
+            </button>
+            <span style="font-weight: 600; padding: 0 1rem;">${item.qty}</span>
+            <button onclick="updateCartItem('${key}', 1)" class="btn btn-accent">
+              <i class="fas fa-plus"></i>
+            </button>
+            <button onclick="removeCartItem('${key}')" class="btn btn-primary" style="margin-left: 1rem;">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        cartItems.appendChild(div);
+      }
+      
+      cartTotal.textContent = `Total: ZMW ${total}`;
+    }
+
+    function updateCartItem(productId, change) {
+      if (!cart[productId]) return;
+      
+      const newQty = cart[productId].qty + change;
+      
+      if (newQty < 1) {
+        removeCartItem(productId);
+        return;
+      }
+      
+      const stockCheck = checkStock(productId, newQty);
+      if (!stockCheck.available) {
+        showNotification(stockCheck.message, true);
+        return;
+      }
+      
+      cart[productId].qty = newQty;
+      saveCart();
+      renderCart();
+      updateCartCount();
+      showNotification('Cart updated');
+    }
+
+    function removeCartItem(productId) {
+      delete cart[productId];
+      saveCart();
+      renderCart();
+      updateCartCount();
+      showNotification('Item removed from cart');
+    }
+
+    function updateCartCount() {
+      const count = Object.values(cart).reduce((acc, item) => acc + item.qty, 0);
+      document.querySelector('.cart-count').textContent = count;
+    }
+
+    function saveCart() {
+      localStorage.setItem('adlerCart', JSON.stringify(cart));
+    }
+
+    // ===== STOCK MANAGEMENT =====
+    function checkStock(productId, quantity) {
+      const product = products[productId];
+      if (!product) return { available: false, message: "Product not found", class: "out-of-stock" };
+      
+      if (product.stock === 0) {
+        return { available: false, message: "Out of Stock", class: "out-of-stock" };
+      }
+      
+      if (product.stock < quantity) {
+        return { 
+          available: false, 
+          message: `Only ${product.stock} left in stock`,
+          class: "out-of-stock"
+        };
+      }
+      
+      if (product.stock <= product.lowStockThreshold) {
+        return { 
+          available: true, 
+          message: `Low stock - ${product.stock} left`,
+          class: "low-stock"
+        };
+      }
+      
+      return { 
+        available: true, 
+        message: "In Stock",
+        class: "in-stock"
+      };
+    }
+
+    function updateStock(productId, quantity) {
+      if (products[productId]) {
+        products[productId].stock -= quantity;
+        // In real app, update in database
+      }
+    }
+
+    // ===== AGE VERIFICATION =====
+    function verifyAgeForProduct(productId) {
+      const product = products[productId];
+      if (product.requiresAgeVerification) {
+        document.getElementById('ageInput').value = '';
+        document.getElementById('ageConsent').checked = false;
+        openModal('ageVerificationModal');
+        return false;
+      }
+      return true;
+    }
+
+    function verifyAge() {
+      const age = parseInt(document.getElementById('ageInput').value);
+      const consent = document.getElementById('ageConsent').checked;
+      
+      if (!age || age < 18) {
+        showNotification("You must be 18 years or older to purchase this medication.", true);
+        return false;
+      }
+      
+      if (!consent) {
+        showNotification("Please confirm you have consulted with a healthcare professional.", true);
+        return false;
+      }
+      
+      closeModal('ageVerificationModal');
+      
+      if (pendingAction === 'addToCart') {
+        const qty = parseInt(document.getElementById('prodQty').value);
+        addToCartDirect(selectedProduct, qty);
+      } else if (pendingAction === 'quickOrder') {
+        quickOrderFromDetail();
+      }
+      
+      pendingAction = null;
+      return true;
+    }
+
+    // ===== ORDER PROCESSING =====
+    function quickOrderFromDetail() {
+      const product = products[selectedProduct];
+      
+      if (product.requiresAgeVerification) {
+        if (!verifyAgeForProduct(selectedProduct)) {
+          pendingAction = 'quickOrder';
+          return;
+        }
+      }
+      
+      const qty = parseInt(document.getElementById('prodQty').value);
+      
+      cart = {};
+      cart[selectedProduct] = {
+        name: product.name,
+        price: product.price,
+        qty: qty
+      };
+      
+      saveCart();
+      updateCartCount();
+      
+      document.getElementById('quickName').value = '';
+      document.getElementById('quickPhone').value = '';
+      document.getElementById('quickLocation').value = '';
+      document.getElementById('quickDelivery').value = 'asap';
+      document.getElementById('deliveryInstructions').value = '';
+      document.getElementById('quickAgree').checked = false;
+      
+      openModal('quickOrderModal');
+    }
+
+    async function processQuickOrder() {
+      // Validate form
+      const customerName = document.getElementById('quickName').value.trim();
+      const customerPhone = document.getElementById('quickPhone').value.trim();
+      const customerLocation = document.getElementById('quickLocation').value;
+      const deliveryTime = document.getElementById('quickDelivery').value;
+      const deliveryInstructions = document.getElementById('deliveryInstructions').value.trim();
+      const agreeTerms = document.getElementById('quickAgree').checked;
+
+      if (!customerName || !customerPhone || !customerLocation) {
+        showNotification("Please fill in all required fields.", true);
+        return;
+      }
+
+      if (!agreeTerms) {
+        showNotification("Please agree to the Terms of Service.", true);
+        return;
+      }
+
+      const phoneRegex = /^(\+?260|0)?(97|96|76|77|95|66)\d{7}$/;
+      if (!phoneRegex.test(customerPhone.replace(/\s/g, ''))) {
+        showNotification("Please enter a valid Zambian mobile number.", true);
+        return;
+      }
+
+      // Check stock
+      for(let key in cart) {
+        const stockCheck = checkStock(key, cart[key].qty);
+        if (!stockCheck.available) {
+          showNotification(`Sorry, ${products[key].name} is ${stockCheck.message.toLowerCase()}.`, true);
+          renderCart();
+          return;
+        }
+      }
+
+      // Show loading
+      document.getElementById('loadingOverlay').classList.add('active');
+      
+      try {
+        // Format phone number
+        let formattedPhone = customerPhone.replace(/\s/g, '');
+        if (formattedPhone.startsWith('0')) {
+          formattedPhone = '+260' + formattedPhone.substring(1);
+        } else if (!formattedPhone.startsWith('+')) {
+          formattedPhone = '+' + formattedPhone;
+        }
+
+        // Generate order ID
+        const orderId = 'ADLER-' + Date.now().toString().slice(-6) + '-' + 
+                       Math.random().toString(36).substr(2, 3).toUpperCase();
+
+        // Create order message
+        let message = `🏥 *NEW ORDER - ADLER PHARMACEUTICALS* 🏥\n\n`;
+        message += `📋 *Order ID:* ${orderId}\n`;
+        message += `👤 *Customer:* ${customerName}\n`;
+        message += `📞 *Phone:* ${formattedPhone}\n`;
+        message += `📍 *Delivery Area:* ${customerLocation}\n`;
+        
+        const deliveryTimes = {
+          'asap': 'As Soon As Possible (1-2 hours)',
+          'morning': 'Morning (8 AM - 12 PM)',
+          'afternoon': 'Afternoon (12 PM - 4 PM)',
+          'evening': 'Evening (4 PM - 8 PM)'
+        };
+        message += `⏰ *Delivery Time:* ${deliveryTimes[deliveryTime]}\n`;
+        
+        if (deliveryInstructions) {
+          message += `📝 *Instructions:* ${deliveryInstructions}\n`;
+        }
+        
+        message += `\n🛒 *ORDER ITEMS:*\n`;
+        
+        let grandTotal = 0;
+        for(let key in cart){
+          const item = cart[key];
+          const itemTotal = item.price * item.qty;
+          grandTotal += itemTotal;
+          message += `• ${item.name} (Qty: ${item.qty}) - ZMW ${itemTotal}\n`;
+          
+          updateStock(key, item.qty);
+        }
+        
+        message += `\n💰 *TOTAL AMOUNT: ZMW ${grandTotal}*\n\n`;
+        message += `📅 *Order Time:* ${new Date().toLocaleString()}\n`;
+        message += `🚚 *Delivery:* ${deliveryTimes[deliveryTime]}\n`;
+        message += `📍 *Area:* ${customerLocation}`;
+
+        // Send WhatsApp message
+        const whatsappSent = await sendWhatsAppMessage(message);
+        
+        // Save order history
+        const order = {
+          id: orderId,
+          date: new Date().toLocaleString(),
+          customer: { 
+            name: customerName, 
+            phone: formattedPhone 
+          },
+          location: customerLocation,
+          deliveryTime: deliveryTimes[deliveryTime],
+          deliveryInstructions: deliveryInstructions,
+          items: Object.values(cart),
+          total: grandTotal,
+          status: 'confirmed'
+        };
+        
+        orderHistory.unshift(order);
+        localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
+
+        // Create order summary
+        const summaryDiv = document.getElementById('orderSummary');
+        summaryDiv.innerHTML = `
+          <div class="order-id">Order ID: ${orderId}</div>
+          <h3>Order Summary</h3>
+          <p><strong>Customer:</strong> ${customerName}</p>
+          <p><strong>Phone:</strong> ${formattedPhone}</p>
+          <p><strong>Delivery Area:</strong> ${customerLocation}</p>
+          <p><strong>Delivery Time:</strong> ${deliveryTimes[deliveryTime]}</p>
+          ${deliveryInstructions ? `<p><strong>Instructions:</strong> ${deliveryInstructions}</p>` : ''}
+          <h4>Order Items:</h4>
+          <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+            ${Object.values(cart).map(item => 
+              `<li>${item.name} × ${item.qty} - ZMW ${item.price * item.qty}</li>`
+            ).join('')}
+          </ul>
+          <p><strong>Total Amount: ZMW ${grandTotal}</strong></p>
+          <p style="color: var(--success); font-weight: 600; margin-top: 1.5rem;">
+            <i class="fas fa-check-circle"></i> 
+            ${whatsappSent 
+              ? 'Order sent successfully! We\'ll contact you shortly on WhatsApp.' 
+              : 'Order received! We\'ll contact you soon.'}
+          </p>
+        `;
+
+        // Clear cart
+        cart = {};
+        saveCart();
+        updateCartCount();
+        
+        // Hide loading
+        document.getElementById('loadingOverlay').classList.remove('active');
+        
+        // Close modal
+        closeModal('quickOrderModal');
+        
+        // Show celebration
+        confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+        
+        showPage('thankYou');
+      } catch (error) {
+        console.error('Order processing error:', error);
+        showNotification('There was an error processing your order. Please try again.', true);
+        document.getElementById('loadingOverlay').classList.remove('active');
+      }
+    }
+
+    // ===== WHATSAPP INTEGRATION =====
+    async function sendWhatsAppMessage(message) {
+      try {
+        const encodedMessage = encodeURIComponent(message);
+        const url = `https://api.callmebot.com/whatsapp.php?phone=${ADMIN_PHONE}&text=${encodedMessage}&apikey=${WHATSAPP_API_KEY}`;
+        
+        console.log("Sending WhatsApp message to:", ADMIN_PHONE);
+        
+        return new Promise((resolve) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", url, true);
+          xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+              if (xhr.status === 200) {
+                console.log('WhatsApp message sent successfully');
+                resolve(true);
+              } else {
+                console.error('Failed to send WhatsApp message:', xhr.status);
+                resolve(false);
+              }
+            }
+          };
+          xhr.send();
+        });
+      } catch (error) {
+        console.error('Error sending WhatsApp message:', error);
+        return false;
+      }
+    }
+
+    // ===== MODAL FUNCTIONS =====
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ===== NOTIFICATION FUNCTION =====
+    function showNotification(message, isError = false) {
+      const notification = document.getElementById('notification');
+      const notificationText = document.getElementById('notificationText');
+      
+      notificationText.textContent = message;
+      
+      if (isError) {
+        notification.classList.add('error');
+      } else {
+        notification.classList.remove('error');
+      }
+      
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      renderProducts();
+      updateCartCount();
+      
+      // Close modals when clicking outside
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeModal(this.id);
+          }
+        });
+      });
+      
+      // Initialize product total
+      if (selectedProduct) {
+        updateProdTotal();
+      }
+    });
+  </script>
 </body>
 </html>
